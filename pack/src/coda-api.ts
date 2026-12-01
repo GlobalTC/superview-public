@@ -1,4 +1,4 @@
-import * as sdk from "@codahq/packs-sdk";
+import * as sdk from "@superhuman/plugins-sdk";
 
 export const CODA_API_BASE = "https://coda.io/apis/v1";
 
@@ -18,7 +18,7 @@ export interface ParsedCodaTableUrl {
  * - https://coda.io/d/Doc-Name_dYourDocId1/Page_su...#Deals_tugrid-DealsTable
  * - Direct docId/tableId strings like "YourDocId1/grid-DealsTable"
  */
-export function parseCodaTableUrl(input: string): ParsedCodaTableUrl {
+export function parseCodaTableUrl(input: string, fallbackDocId?: string): ParsedCodaTableUrl {
   const trimmed = (input || "").trim();
   if (!trimmed) {
     throw new Error("Table URL or identifier is required.");
@@ -83,6 +83,14 @@ export function parseCodaTableUrl(input: string): ParsedCodaTableUrl {
     docId = trimmed;
   }
 
+  // Fallback when Coda converts a same-doc table link into a table chip (passing the table name e.g. "Deals")
+  if (!docId && fallbackDocId) {
+    docId = fallbackDocId;
+    if (!tableId && !tableNameHint) {
+      tableNameHint = trimmed.replace(/\s*[•▸‣]\s*Table$/i, "").trim();
+    }
+  }
+
   if (!docId) {
     throw new Error(`Could not extract Coda docId from URL: "${trimmed}"`);
   }
@@ -119,6 +127,23 @@ export async function codaPost<T = any>(
   const url = `${CODA_API_BASE}${path}`;
   const response = await context.fetcher.fetch({
     method: "POST",
+    url,
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+  return response.body as T;
+}
+
+export async function codaPut<T = any>(
+  context: sdk.ExecutionContext,
+  path: string,
+  body: Record<string, any>,
+): Promise<T> {
+  const url = `${CODA_API_BASE}${path}`;
+  const response = await context.fetcher.fetch({
+    method: "PUT",
     url,
     headers: {
       "Content-Type": "application/json",

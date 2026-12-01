@@ -5,7 +5,7 @@ import {
   codaPost,
   parseCodaTableUrl,
 } from "../src/coda-api";
-import * as sdk from "@codahq/packs-sdk";
+import * as sdk from "@superhuman/plugins-sdk";
 
 function createMockContext(fetchImpl: (req: sdk.FetchRequest) => Promise<any>) {
   const fetchMock = vi.fn(fetchImpl);

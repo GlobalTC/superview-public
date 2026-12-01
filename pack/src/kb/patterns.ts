@@ -4,6 +4,7 @@
  */
 
 import { NormalizedColumn, NormalizedSchema } from "../schema";
+import { resolveToday } from "../dates";
 import {
   buildExclusionPhrase,
   buildFinalStepPhrase,
@@ -139,7 +140,8 @@ export function buildStepsForPattern(
   patternId: LayoutPatternId,
   options: PatternBuildOptions,
 ): DraftedStep[] {
-  const { schema, requirements, viewName, specName, sortOverride, today = "2026-11-16" } = options;
+  const { schema, requirements, viewName, specName, sortOverride } = options;
+  const today = resolveToday(options.today);
   const roles = resolveSchemaRoles(schema);
   const { openOptions, closedOptions } = partitionStageOptions(roles.stageCol);
 
@@ -244,7 +246,7 @@ export function buildStepsForPattern(
         }),
         targetTable: schema.tableName,
         columnsUsed: step3Cols,
-        acceptanceChecks: `View is named '${viewName}', sort order is ${sortSummary}, and closed or future-dated rows are excluded.`,
+        acceptanceChecks: `View tab is named '${viewName}' (not 'AI view'), sort order is ${sortSummary}, and closed or future-dated rows are excluded.`,
         schemaHash: schema.schemaHash,
         patternId,
       },
@@ -308,7 +310,7 @@ export function buildStepsForPattern(
         }),
         targetTable: schema.tableName,
         columnsUsed: step3Cols,
-        acceptanceChecks: `View is named '${viewName}', sorted by '${sortCol.name}' within each '${groupCol.name}' group, with closed stages excluded.`,
+        acceptanceChecks: `View tab is named '${viewName}' (not 'AI view'), sorted by '${sortCol.name}' within each '${groupCol.name}' group, with closed stages excluded.`,
         schemaHash: schema.schemaHash,
         patternId,
       },
@@ -377,7 +379,7 @@ export function buildStepsForPattern(
         }),
         targetTable: schema.tableName,
         columnsUsed: step3Cols,
-        acceptanceChecks: `View is named '${viewName}', sorted by '${sortCol.name}' within each '${groupCol.name}' group, with closed stages left out.`,
+        acceptanceChecks: `View tab is named '${viewName}' (not 'AI view'), sorted by '${sortCol.name}' within each '${groupCol.name}' group, with closed stages left out.`,
         schemaHash: schema.schemaHash,
         patternId,
       },
@@ -441,7 +443,7 @@ export function buildStepsForPattern(
       }),
       targetTable: schema.tableName,
       columnsUsed: step3Cols,
-      acceptanceChecks: `View is named '${viewName}', sorted by '${sortCol.name}' ${sortDir} within each '${groupCol.name}' group, and excludes ${closedOptions.join(", ") || "closed rows"}.`,
+      acceptanceChecks: `View tab is named '${viewName}' (not 'AI view'), sorted by '${sortCol.name}' ${sortDir} within each '${groupCol.name}' group, and excludes ${closedOptions.join(", ") || "closed rows"}.`,
       schemaHash: schema.schemaHash,
       patternId,
     },

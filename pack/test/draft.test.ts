@@ -9,7 +9,7 @@ import {
   parseStepsInput,
 } from "../src/draft";
 import { normalizeSchemaFromApi } from "../src/schema";
-import * as sdk from "@codahq/packs-sdk";
+import * as sdk from "@superhuman/plugins-sdk";
 
 function createMockContext(fetchImpl: (req: sdk.FetchRequest) => Promise<any>) {
   const fetchMock = vi.fn(fetchImpl);
@@ -28,6 +28,7 @@ describe("draft: draftSpecFromSchema & executeDraftSpec", () => {
     tableName: "Deals",
     rawColumns: dealsColumns.items as any,
     rawRows: dealsRows.items as any,
+    totalRowCount: dealsRows.items.length,
   });
 
   const validColumnNames = new Set(dealsSchema.columns.map((c) => c.name));
@@ -82,11 +83,15 @@ describe("draft: draftSpecFromSchema & executeDraftSpec", () => {
       expect(step2.prompt).toMatch(/sort rows within each 'Owner' group by 'Close date' ascending/i);
     });
 
-    it("last step restates the view name and exclusions", () => {
+    it("last step renames the view tab to the exact View name, restates exclusions, and checks the tab name", () => {
       const lastStep = steps[steps.length - 1];
+      expect(lastStep.prompt).toContain(
+        "Rename the view tab to 'Pipeline by Owner' (do not leave the tab named 'AI view').",
+      );
       expect(lastStep.prompt).toContain("Name this view 'Pipeline by Owner'.");
       expect(lastStep.prompt).toContain("Exclude rows where 'Stage' is 'Closed Won', 'Closed Lost'.");
       expect(lastStep.prompt).toContain("'Deals'");
+      expect(lastStep.acceptanceChecks).toContain("View tab is named 'Pipeline by Owner' (not 'AI view')");
     });
   });
 
@@ -178,6 +183,7 @@ describe("draft: draftSpecFromSchema & executeDraftSpec", () => {
       tableName: "Tasks",
       rawColumns: tasksColumns.items as any,
       rawRows: tasksRows.items as any,
+      totalRowCount: tasksRows.items.length,
     });
 
     const taskColNames = new Set(tasksSchema.columns.map((c) => c.name));

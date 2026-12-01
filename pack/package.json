@@ -1,6 +1,6 @@
 {
   "name": "superview-pack",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "test": "vitest run",
@@ -8,12 +8,12 @@
     "validate": "coda validate src/pack.ts",
     "build": "coda build src/pack.ts --outputDir dist"
   },
-  "dependencies": {
-    "@codahq/packs-sdk": "^1.8.0"
-  },
   "devDependencies": {
-    "@types/node": "^20.0.0",
+    "@types/node": "^22.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^2.0.0"
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "@superhuman/plugins-sdk": "^1.23.0"
   }
 }

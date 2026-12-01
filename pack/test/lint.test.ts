@@ -12,6 +12,7 @@ describe("lint: lintSpecAgainstSchema", () => {
     tableName: "Deals",
     rawColumns: dealsColumns.items as any,
     rawRows: dealsRows.items as any,
+    totalRowCount: dealsRows.items.length,
   });
 
   const validSteps = draftSpecFromSchema({
@@ -68,6 +69,30 @@ describe("lint: lintSpecAgainstSchema", () => {
     ).toBe(true);
   });
 
+  it("fails when final step lacks the view tab rename instruction", () => {
+    const lastIdx = validSteps.length - 1;
+    const badSteps = validSteps.map((s, idx) => {
+      if (idx === lastIdx) {
+        return {
+          ...s,
+          prompt: s.prompt.replace(
+            "Rename the view tab to 'Pipeline by Owner' (do not leave the tab named 'AI view').",
+            "",
+          ),
+        };
+      }
+      return s;
+    });
+
+    const result = lintSpecAgainstSchema(badSteps, dealsSchema);
+    expect(result.pass).toBe(false);
+    expect(
+      result.errors.some((e) =>
+        e.includes("Final step (Step 3) must rename the view tab to the exact View name"),
+      ),
+    ).toBe(true);
+  });
+
   it("fails on unknown column 'Deal size'", () => {
     const badSteps = validSteps.map((s) => {
       if (s.step === 1) {
@@ -103,6 +128,28 @@ describe("lint: lintSpecAgainstSchema", () => {
           e.includes('references select value "Won" not in options for column "Stage"'),
       ),
     ).toBe(true);
+  });
+
+  it("downgrades an unseen select value to a warning when the option list is incomplete", () => {
+    const partialSchema = normalizeSchemaFromApi({
+      docId: "YourDocId1",
+      tableId: "grid-DealsTable",
+      tableName: "Deals",
+      rawColumns: dealsColumns.items as any,
+      rawRows: (dealsRows.items as any[]).slice(0, 5),
+      totalRowCount: 500,
+    });
+    const stage = partialSchema.columns.find((c) => c.name === "Stage");
+    expect(stage?.optionsComplete).toBe(false);
+    expect(stage?.optionsSource).toBe("partial rows");
+    expect(partialSchema.warnings?.some((w) => w.includes("Stage") && w.includes("5 of 500 rows"))).toBe(true);
+
+    const steps = validSteps.map((s) =>
+      s.step === 1 ? { ...s, prompt: `${s.prompt} Filter where Stage is 'On Hold'.` } : s,
+    );
+    const result = lintSpecAgainstSchema(steps, partialSchema);
+    expect(result.errors.some((e) => e.includes("On Hold"))).toBe(false);
+    expect(result.warnings.some((w) => w.includes('"On Hold"') && w.includes("incomplete"))).toBe(true);
   });
 
   it("fails on grouping without sort", () => {

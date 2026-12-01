@@ -34,7 +34,7 @@ This is the table the AI View builder reads, one row per step. The first 14 colu
 | Changed | Date | When this version was written. |
 | Change note | Text | What changed in this version. |
 | Schema hash | Text | The target table's hash when the spec was drafted. |
-| Lint result | Text | The lint outcome. |
+| Lint result | Text | The lint outcome `AddSpecRows` writes after running `LintSpec`: `PASS`, `PASS with n warning(s): …`, `FAIL: …`, or `NOT RUN: …`. `PromoteSpec` needs `PASS` on every step. |
 | Draft input | Text | The raw request text behind the draft (hidden in views). |
 
 The author's working doc adds these helper columns. None of them are required by the Pack.
@@ -99,7 +99,7 @@ Design notes also call for `Target doc` (the doc where you built the view) and `
 | Approved by | Person | Who promoted it. |
 | Date | Date | When it was promoted. |
 
-The Pack doesn't write this table yet. You fill it in when you promote a spec.
+`PromoteSpec` writes one row here each time it promotes a spec: `Spec name`, `Version`, `Snapshot`, `Diff vs previous`, and `Date`. It refuses to promote, and writes nothing, if it can't find this table, so create it before you wire the Promote button. Pass its URL as `versionsTableUrl`, or name it exactly `Spec versions` in the same doc as `Spec steps`. The Pack can't tell who clicked the button, so it leaves `Approved by` blank. Fill that in yourself or use a `Modified by()` formula. This table design is reconstructed and has not been tested in a live doc.
 
 ## Page: Targets, table: Targets (reconstructed)
 
@@ -129,10 +129,10 @@ The how-to calls for a Refresh Schema button that reruns `ReadSchema`. Wire it h
 | Must exclude | Text | Exact values to leave out, such as Closed Won and Closed Lost. |
 | Sort | Text | The sort within groups, such as "Close date ascending". |
 | Status | Select list: New, Drafted, Built, Passed, Failed | Where the request stands. |
-| Draft button | Button | Runs `DraftSpec`, then `AddSpecRows`. |
+| Draft button | Button | Calls `DraftSpec` (returns steps, writes nothing), then `AddSpecRows` (lints and writes the rows). |
 | Spec name | Relation to Spec steps | The spec this request produced. |
 
-No tested formula has been published for the Draft button. Wire a button that calls `DraftSpec(tableUrl, requirements, viewName, specName, sort)` from this row, then passes the steps (as JSON text), a version number, and a change note to `AddSpecRows(specTableUrl, stepsJson, version, changeNote)`. A Promote button works the same way with `PromoteSpec(specName, lintPassed, specTableUrl)`.
+No tested formula has been published for the Draft button. Wire a button that calls `DraftSpec(tableUrl, requirements, viewName, specName, sort)` from this row (`DraftSpec` returns the steps and writes nothing), then passes the steps (as JSON text), a version number, and a change note to `AddSpecRows(specTableUrl, stepsJson, version, changeNote, [targetTableUrl])`. A Promote button works the same way with `PromoteSpec(specName, [lintPassed], specTableUrl, [versionsTableUrl])`; `specTableUrl` is required, and `lintPassed` cannot override a failing `Lint result`.
 
 ## Page: Drift (reconstructed)
 
@@ -166,6 +166,6 @@ The 12 sample rows are in [fixtures/deals.rows.json](../fixtures/deals.rows.json
 3. Add a `Spec library` page. Create `Spec steps` with the 14 Pack columns, using the exact names and types. Then add `Acceptance checks`, `Run log`, and `Spec versions`.
 4. Build and connect your own copy of the Pack (see [README.md](../README.md#create-your-own-pack)), using your own Docs API token.
 5. Add the `OneLiner` column and the `Copy OneLiner` button to `Spec steps`.
-6. Add the `Targets` and `Requirements` pages, then wire the Draft and Promote buttons to `DraftSpec`, `AddSpecRows`, and `PromoteSpec`.
+6. Add the `Targets` and `Requirements` pages, then wire the Draft and Promote buttons to `DraftSpec`, `AddSpecRows`, and `PromoteSpec`. Pass the `Spec steps` URL to `PromoteSpec` (it's required).
 7. Add the `Drift` and `Metrics` pages when you have a few specs and runs to watch.
 8. Test it on the `Deals` table. Request `"open deals grouped by owner with amount totals, exclude closed deals, sorted by close date"`, and name the view `"Pipeline by Owner"`. The spec should have three steps and pass lint, and the open count should be 8.

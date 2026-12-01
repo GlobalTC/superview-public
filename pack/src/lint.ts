@@ -13,7 +13,7 @@
 import { parseStepsInput } from "./draft";
 import { detectUnsupportedFeatures, MAX_PROMPT_WORD_BUDGET } from "./kb/capabilities";
 import { DraftedStep } from "./kb/patterns";
-import { buildViewNamingPhrase } from "./kb/phrases";
+import { buildTabRenamePhrase, buildViewNamingPhrase } from "./kb/phrases";
 import { NormalizedColumn, NormalizedSchema } from "./schema";
 
 export interface LintResult {
@@ -159,9 +159,15 @@ export function lintSpecAgainstSchema(
             continue;
           }
           if (!validOptions.has(val)) {
-            errors.push(
-              `Step ${step.step} references select value "${val}" not in options for column "${selCol.name}" (valid options: ${selCol.options!.join(", ")}).`,
-            );
+            if (selCol.optionsComplete === false) {
+              warnings.push(
+                `Step ${step.step} references select value "${val}" for column "${selCol.name}", which was not seen in the rows read (known options: ${selCol.options!.join(", ")}). The option list is incomplete, so this could not be confirmed.`,
+              );
+            } else {
+              errors.push(
+                `Step ${step.step} references select value "${val}" not in options for column "${selCol.name}" (valid options: ${selCol.options!.join(", ")}).`,
+              );
+            }
           }
         }
       }
@@ -196,12 +202,13 @@ export function lintSpecAgainstSchema(
     errors.push(`Unsupported AI View feature or unbounded reference: ${hit}`);
   }
 
-  // 6. Check last step restates view name
+  // 6. Check last step renames the view tab to the exact View name
   const lastStep = steps[steps.length - 1];
   if (viewName && lastStep && steps.length > 1) {
-    if (!lastStep.prompt.includes(viewName)) {
-      warnings.push(
-        `Last step (Step ${lastStep.step}) does not restate the view name '${viewName}'.`,
+    const expectedTabRename = buildTabRenamePhrase(viewName);
+    if (!lastStep.prompt || !lastStep.prompt.includes(expectedTabRename)) {
+      errors.push(
+        `Final step (Step ${lastStep.step}) must rename the view tab to the exact View name: "${expectedTabRename}"`,
       );
     }
   }

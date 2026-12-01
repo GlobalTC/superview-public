@@ -7,6 +7,10 @@ export function buildViewNamingPhrase(viewName: string): string {
   return `Name this view '${viewName}'.`;
 }
 
+export function buildTabRenamePhrase(viewName: string): string {
+  return `Rename the view tab to '${viewName}' (do not leave the tab named 'AI view').`;
+}
+
 export function buildStep1Opening(targetTable: string, viewName: string, summaryGoal: string): string {
   return `Build a view of the '${targetTable}' table. ${buildViewNamingPhrase(viewName)} ${summaryGoal}`.trim();
 }
@@ -32,7 +36,7 @@ export function buildFinalStepPhrase(params: {
 }): string {
   const { viewName, targetTable, sortSummary, exclusionSummary } = params;
   return (
-    `Final verification for '${targetTable}': ${buildViewNamingPhrase(viewName)} ` +
+    `Final verification for '${targetTable}': ${buildTabRenamePhrase(viewName)} ${buildViewNamingPhrase(viewName)} ` +
     `Confirm the sort order (${sortSummary}) and ensure excluded rows are left out (${exclusionSummary}).`
   );
 }

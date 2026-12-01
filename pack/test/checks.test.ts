@@ -12,7 +12,7 @@ import {
 } from "../src/kb/checks";
 import { draftSpecFromSchema } from "../src/draft";
 import { normalizeSchemaFromApi } from "../src/schema";
-import * as sdk from "@codahq/packs-sdk";
+import * as sdk from "@superhuman/plugins-sdk";
 
 function createMockContext(fetchImpl: (req: sdk.FetchRequest) => Promise<any>) {
   const fetchMock = vi.fn(fetchImpl);
@@ -31,6 +31,7 @@ describe("checks: evaluateSampleRows & draftChecksFromSchema", () => {
     tableName: "Deals",
     rawColumns: dealsColumns.items as any,
     rawRows: dealsRows.items as any,
+    totalRowCount: dealsRows.items.length,
   });
 
   describe("parseCurrencyOrNumber", () => {
@@ -98,13 +99,15 @@ describe("checks: evaluateSampleRows & draftChecksFromSchema", () => {
 
     const checks = draftChecksFromSchema(steps, dealsSchema, "2026-11-16");
 
-    it("always includes a Name check with expectedValue === viewName", () => {
+    it("always includes a Name check for the exact view tab name with expectedValue === viewName", () => {
       const nameCheck = checks.find((c) => c.type === "Name");
       expect(nameCheck).toBeDefined();
       expect(nameCheck?.checkNo).toBe(1);
       expect(nameCheck?.expectedValue).toBe(viewName);
       expect(nameCheck?.expectedCfl).toBe(`"${viewName}"`);
-      expect(nameCheck?.text).toContain(viewName);
+      expect(nameCheck?.text).toContain(
+        `View tab name is '${viewName}' (exact tab name, not 'AI view').`,
+      );
     });
 
     it("includes Count checks matching deals.expected.json", () => {
@@ -150,11 +153,26 @@ describe("checks: evaluateSampleRows & draftChecksFromSchema", () => {
     it("includes Sort and Layout checks", () => {
       const sortCheck = checks.find((c) => c.type === "Sort");
       expect(sortCheck).toBeDefined();
-      expect(sortCheck?.expectedValue).toBe("Close date ascending");
+      // Sort is computed by the Pack from the rows: expected open-row order within each Owner group.
+      expect(sortCheck?.evaluatedBy).toBe("Pack");
+      expect(sortCheck?.text).toContain("'Close date' ascending");
+      expect(sortCheck?.expectedValue).toEqual({
+        "Ana Ruiz": ["Hooli enterprise", "Acme platform renewal", "Tyrell API tier"],
+        "Ben Cole": ["Stark data migration", "Globex pilot"],
+        "Cal Diaz": ["Oscorp renewal", "Initech expansion"],
+        "Dee Park": ["Umbrella security add-on"],
+      });
+      expect(sortCheck?.expectedValueText).toContain("Ana Ruiz: Hooli enterprise, Acme platform renewal, Tyrell API tier");
 
+      // Layout uses only standard Docs functions (Filter, Unique, Count) and matches the computed group count.
       const layoutCheck = checks.find((c) => c.type === "Layout");
       expect(layoutCheck).toBeDefined();
-      expect(layoutCheck?.expectedValue).toBe("Grouped by Owner");
+      expect(layoutCheck?.evaluatedBy).toBe("Docs formula");
+      expect(layoutCheck?.expectedCfl).toBe(
+        '[Deals].Filter(CurrentValue.[Stage] != "Closed Won" AND CurrentValue.[Stage] != "Closed Lost").[Owner].Unique().Count()',
+      );
+      expect(layoutCheck?.expectedValue).toBe(4);
+      expect(checks.some((c) => /GroupBy\(|Sort\(\[/.test(c.expectedCfl))).toBe(false);
     });
   });
 
@@ -213,6 +231,17 @@ describe("checks: evaluateSampleRows & draftChecksFromSchema", () => {
       expect(checks.length).toBeGreaterThan(0);
       expect(checks[0].type).toBe("Name");
       expect(checks[0].expectedValue).toBe("Pipeline by Owner");
+    });
+  });
+
+  describe("today defaults to the current date", () => {
+    it("uses the real current date when no today override is given", async () => {
+      const { todayIso } = await import("../src/dates");
+      const steps = draftSpecFromSchema({ schema: dealsSchema, requirements: "Overdue deals", viewName: "Overdue Deals" });
+      const checks = draftChecksFromSchema(steps, dealsSchema);
+      const count = checks.find((c) => c.type === "Count");
+      expect(count?.expectedCfl).toContain(`ToDate("${todayIso()}")`);
+      expect(JSON.stringify(steps)).not.toContain("2026-11-16");
     });
   });
 });

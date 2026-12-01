@@ -9,7 +9,7 @@ import {
   readSchemaFromCoda,
   readSchemaHashFromCoda,
 } from "../src/schema";
-import * as sdk from "@codahq/packs-sdk";
+import * as sdk from "@superhuman/plugins-sdk";
 
 function createMockContext(fetchImpl: (req: sdk.FetchRequest) => Promise<any>) {
   const fetchMock = vi.fn(fetchImpl);
@@ -131,27 +131,16 @@ describe("schema: normalizeSchemaFromApi & computeSchemaHash", () => {
   });
 
   describe("readSchemaFromCoda & readSchemaHashFromCoda with mocked fetcher", () => {
-    it("fetches columns and rows with <= 2 fetches to Coda API v1", async () => {
+    it("reads table metadata, columns and all rows, using the API's table name and row count", async () => {
       const { context, fetchMock } = createMockContext(async (req) => {
         if (req.url.includes("/columns")) {
-          return {
-            status: 200,
-            body: {
-              items: dealsColumns.items,
-              name: "Deals",
-            },
-            headers: {},
-          };
+          return { status: 200, body: { items: dealsColumns.items }, headers: {} };
         }
         if (req.url.includes("/rows")) {
-          return {
-            status: 200,
-            body: {
-              items: dealsRows.items,
-              name: "Deals",
-            },
-            headers: {},
-          };
+          return { status: 200, body: { items: dealsRows.items }, headers: {} };
+        }
+        if (req.url.endsWith("/tables/grid-DealsTable")) {
+          return { status: 200, body: { name: "Deals", rowCount: 12 }, headers: {} };
         }
         throw new Error(`Unexpected URL: ${req.url}`);
       });
@@ -159,25 +148,71 @@ describe("schema: normalizeSchemaFromApi & computeSchemaHash", () => {
       const tableUrl = "https://docs.superhuman.com/d/_dYourDocId1#_tugrid-DealsTable";
       const schema = await readSchemaFromCoda(context, tableUrl);
 
-      // Must be <= 2 fetches
-      expect(fetchMock.mock.calls.length).toBeLessThanOrEqual(2);
-      expect(fetchMock.mock.calls.length).toBe(2);
-
-      // Verify request URLs
       const urls = fetchMock.mock.calls.map((c) => c[0].url);
-      expect(urls[0]).toBe("https://coda.io/apis/v1/docs/YourDocId1/tables/grid-DealsTable/columns");
-      expect(urls[1]).toContain("https://coda.io/apis/v1/docs/YourDocId1/tables/grid-DealsTable/rows");
-      expect(urls[1]).toContain("useColumnNames=true");
-      expect(urls[1]).toContain("valueFormat=simple");
-      expect(urls[1]).toContain("limit=20");
+      expect(urls).toHaveLength(3);
+      expect(urls[0]).toBe("https://coda.io/apis/v1/docs/YourDocId1/tables/grid-DealsTable");
+      expect(urls[1]).toContain("https://coda.io/apis/v1/docs/YourDocId1/tables/grid-DealsTable/columns");
+      expect(urls[2]).toContain("https://coda.io/apis/v1/docs/YourDocId1/tables/grid-DealsTable/rows");
+      expect(urls[2]).toContain("useColumnNames=true");
+      expect(urls[2]).toContain("valueFormat=simple");
+      expect(urls[2]).toContain("limit=200");
 
-      // Verify returned schema
       expect(schema.docId).toBe("YourDocId1");
       expect(schema.tableId).toBe("grid-DealsTable");
       expect(schema.tableName).toBe("Deals");
       expect(schema.sampleRowCount).toBe(12);
+      expect(schema.rowsScanned).toBe(12);
+      expect(schema.totalRowCount).toBe(12);
       expect(schema.columns).toHaveLength(8);
+      expect(schema.columns.find((c) => c.name === "Stage")?.optionsComplete).toBe(true);
+      expect(schema.columns.find((c) => c.name === "Stage")?.optionsSource).toBe("all rows");
+      expect(schema.warnings).toEqual([]);
       expect(schema.schemaHash).toBeDefined();
+    });
+
+    it("pages through rows beyond the first page so late select options are found", async () => {
+      const first = (dealsRows.items as any[]).slice(0, 6);
+      const second = (dealsRows.items as any[]).slice(6);
+      const { context, fetchMock } = createMockContext(async (req) => {
+        if (req.url.includes("/columns")) return { status: 200, body: { items: dealsColumns.items }, headers: {} };
+        if (req.url.includes("/rows")) {
+          return req.url.includes("pageToken=p2")
+            ? { status: 200, body: { items: second }, headers: {} }
+            : { status: 200, body: { items: first, nextPageToken: "p2" }, headers: {} };
+        }
+        return { status: 200, body: { name: "Deals", rowCount: 12 }, headers: {} };
+      });
+      const schema = await readSchemaFromCoda(context, "https://docs.superhuman.com/d/_dYourDocId1#_tugrid-DealsTable");
+      expect(fetchMock.mock.calls.filter((c) => c[0].url.includes("/rows"))).toHaveLength(2);
+      expect(schema.rowsScanned).toBe(12);
+      const stage = schema.columns.find((c) => c.name === "Stage");
+      expect(new Set(stage?.options)).toEqual(new Set(dealsSelectOptions.Stage));
+      expect(stage?.optionsComplete).toBe(true);
+    });
+
+    it("warns instead of pretending when the table has more rows than were read", async () => {
+      const { context } = createMockContext(async (req) => {
+        if (req.url.includes("/columns")) return { status: 200, body: { items: dealsColumns.items }, headers: {} };
+        if (req.url.includes("/rows")) return { status: 200, body: { items: dealsRows.items }, headers: {} };
+        return { status: 200, body: { name: "Deals", rowCount: 5000 }, headers: {} };
+      });
+      const schema = await readSchemaFromCoda(context, "https://docs.superhuman.com/d/_dYourDocId1#_tugrid-DealsTable");
+      const stage = schema.columns.find((c) => c.name === "Stage");
+      expect(stage?.optionsComplete).toBe(false);
+      expect(stage?.optionsSource).toBe("partial rows");
+      expect(schema.warnings?.some((w) => w.includes("12 of 5000 rows"))).toBe(true);
+    });
+
+    it("uses the API table name, never a hard-coded name for a known table id", async () => {
+      const { context } = createMockContext(async (req) => {
+        if (req.url.includes("/columns")) return { status: 200, body: { items: dealsColumns.items }, headers: {} };
+        if (req.url.includes("/rows")) return { status: 200, body: { items: [] }, headers: {} };
+        return { status: 200, body: {}, headers: {} };
+      });
+      const schema = await readSchemaFromCoda(context, "YourDocId1/grid-DealsTable");
+      expect(schema.tableName).toBe("grid-DealsTable");
+      const normalized = normalizeSchemaFromApi({ docId: "d", tableId: "grid-DealsTable", rawColumns: [] });
+      expect(normalized.tableName).toBe("grid-DealsTable");
     });
 
     it("readSchemaHashFromCoda returns the schema hash directly", async () => {
