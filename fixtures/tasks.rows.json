@@ -1,0 +1,47 @@
+{
+  "_note": "Coda REST v1 GET rows shape for Tasks.",
+  "items": [
+    {
+      "id": "i-task01",
+      "type": "row",
+      "index": 0,
+      "name": "Draft M1 test plan",
+      "values": {
+        "Task": "Draft M1 test plan",
+        "Assignee": "Ana Ruiz",
+        "Status": "In progress",
+        "Due date": "2026-11-20",
+        "Priority": "P1",
+        "Notes": "Align with team"
+      }
+    },
+    {
+      "id": "i-task02",
+      "type": "row",
+      "index": 1,
+      "name": "Fix schema parser",
+      "values": {
+        "Task": "Fix schema parser",
+        "Assignee": "Ben Cole",
+        "Status": "Completed",
+        "Due date": "2026-11-10",
+        "Priority": "P0",
+        "Notes": "Merged into main"
+      }
+    },
+    {
+      "id": "i-task03",
+      "type": "row",
+      "index": 2,
+      "name": "Update docs",
+      "values": {
+        "Task": "Update docs",
+        "Assignee": "Ana Ruiz",
+        "Status": "Blocked",
+        "Due date": "2026-11-15",
+        "Priority": "P2",
+        "Notes": "Waiting for review"
+      }
+    }
+  ]
+}

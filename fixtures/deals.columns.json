@@ -1,0 +1,96 @@
+{
+  "_note": "Coda REST v1 GET /docs/YourDocId1/tables/grid-DealsTable/columns shape (select options are NOT returned by the REST columns endpoint; derive from rows). Source: SuperView Test - Sales Deals, read 2026-11-16.",
+  "items": [
+    {
+      "id": "c-fixture01",
+      "type": "column",
+      "name": "Deal",
+      "display": true,
+      "calculated": false,
+      "format": {
+        "type": "text",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-fixture02",
+      "type": "column",
+      "name": "Account",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "text",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-fixture03",
+      "type": "column",
+      "name": "Owner",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "select",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-fixture04",
+      "type": "column",
+      "name": "Stage",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "select",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-fixture05",
+      "type": "column",
+      "name": "Amount",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "currency",
+        "currencyCode": "USD",
+        "precision": 0,
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-fixture06",
+      "type": "column",
+      "name": "Close date",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "date",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-fixture07",
+      "type": "column",
+      "name": "Probability",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "percent",
+        "precision": 0,
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-fixture08",
+      "type": "column",
+      "name": "Next step",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "text",
+        "isArray": false
+      }
+    }
+  ]
+}

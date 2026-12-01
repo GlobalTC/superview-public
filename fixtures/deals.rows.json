@@ -1,0 +1,197 @@
+{
+  "_note": "Coda REST v1 GET rows?useColumnNames=true&valueFormat=simple shape (Amount as display string, Probability as fraction). Today for tests = 2026-11-16.",
+  "items": [
+    {
+      "id": "i-fixture00",
+      "type": "row",
+      "index": 0,
+      "name": "Acme platform renewal",
+      "values": {
+        "Deal": "Acme platform renewal",
+        "Account": "Acme Corp",
+        "Owner": "Ana Ruiz",
+        "Stage": "Negotiation",
+        "Amount": "$48,000",
+        "Close date": "2026-11-28",
+        "Probability": 0.8,
+        "Next step": "Send redlined MSA"
+      }
+    },
+    {
+      "id": "i-fixture01",
+      "type": "row",
+      "index": 1,
+      "name": "Globex pilot",
+      "values": {
+        "Deal": "Globex pilot",
+        "Account": "Globex",
+        "Owner": "Ben Cole",
+        "Stage": "Proposal",
+        "Amount": "$22,000",
+        "Close date": "2026-12-10",
+        "Probability": 0.5,
+        "Next step": "Pricing call with CFO"
+      }
+    },
+    {
+      "id": "i-fixture02",
+      "type": "row",
+      "index": 2,
+      "name": "Initech expansion",
+      "values": {
+        "Deal": "Initech expansion",
+        "Account": "Initech",
+        "Owner": "Cal Diaz",
+        "Stage": "Qualified",
+        "Amount": "$15,000",
+        "Close date": "2027-01-15",
+        "Probability": 0.3,
+        "Next step": "Discovery workshop"
+      }
+    },
+    {
+      "id": "i-fixture03",
+      "type": "row",
+      "index": 3,
+      "name": "Umbrella security add-on",
+      "values": {
+        "Deal": "Umbrella security add-on",
+        "Account": "Umbrella",
+        "Owner": "Dee Park",
+        "Stage": "Prospect",
+        "Amount": "$9,000",
+        "Close date": "2027-02-01",
+        "Probability": 0.1,
+        "Next step": "Intro email"
+      }
+    },
+    {
+      "id": "i-fixture04",
+      "type": "row",
+      "index": 4,
+      "name": "Hooli enterprise",
+      "values": {
+        "Deal": "Hooli enterprise",
+        "Account": "Hooli",
+        "Owner": "Ana Ruiz",
+        "Stage": "Proposal",
+        "Amount": "$120,000",
+        "Close date": "2026-11-05",
+        "Probability": 0.5,
+        "Next step": "Chase signature (past close date)"
+      }
+    },
+    {
+      "id": "i-fixture05",
+      "type": "row",
+      "index": 5,
+      "name": "Stark data migration",
+      "values": {
+        "Deal": "Stark data migration",
+        "Account": "Stark Industries",
+        "Owner": "Ben Cole",
+        "Stage": "Negotiation",
+        "Amount": "$64,000",
+        "Close date": "2026-11-10",
+        "Probability": 0.7,
+        "Next step": "Legal review stalled"
+      }
+    },
+    {
+      "id": "i-fixture06",
+      "type": "row",
+      "index": 6,
+      "name": "Wayne analytics",
+      "values": {
+        "Deal": "Wayne analytics",
+        "Account": "Wayne Enterprises",
+        "Owner": "Cal Diaz",
+        "Stage": "Closed Won",
+        "Amount": "$38,000",
+        "Close date": "2026-10-30",
+        "Probability": 1,
+        "Next step": "Kickoff scheduled"
+      }
+    },
+    {
+      "id": "i-fixture07",
+      "type": "row",
+      "index": 7,
+      "name": "Soylent seats",
+      "values": {
+        "Deal": "Soylent seats",
+        "Account": "Soylent",
+        "Owner": "Dee Park",
+        "Stage": "Closed Lost",
+        "Amount": "$12,000",
+        "Close date": "2026-11-02",
+        "Probability": 0,
+        "Next step": "Lost to competitor"
+      }
+    },
+    {
+      "id": "i-fixture08",
+      "type": "row",
+      "index": 8,
+      "name": "Tyrell API tier",
+      "values": {
+        "Deal": "Tyrell API tier",
+        "Account": "Tyrell",
+        "Owner": "Ana Ruiz",
+        "Stage": "Qualified",
+        "Amount": "$27,000",
+        "Close date": "2026-12-20",
+        "Probability": 0.3,
+        "Next step": ""
+      }
+    },
+    {
+      "id": "i-fixture09",
+      "type": "row",
+      "index": 9,
+      "name": "Cyberdyne support plan",
+      "values": {
+        "Deal": "Cyberdyne support plan",
+        "Account": "Cyberdyne",
+        "Owner": "Ben Cole",
+        "Stage": "Closed Won",
+        "Amount": "$18,000",
+        "Close date": "2026-11-12",
+        "Probability": 1,
+        "Next step": "Handoff to CS"
+      }
+    },
+    {
+      "id": "i-fixture10",
+      "type": "row",
+      "index": 10,
+      "name": "Oscorp renewal",
+      "values": {
+        "Deal": "Oscorp renewal",
+        "Account": "Oscorp",
+        "Owner": "Cal Diaz",
+        "Stage": "Negotiation",
+        "Amount": "$52,000",
+        "Close date": "2026-12-05",
+        "Probability": 0.75,
+        "Next step": "Final terms"
+      }
+    },
+    {
+      "id": "i-fixture11",
+      "type": "row",
+      "index": 11,
+      "name": "Wonka pilot",
+      "values": {
+        "Deal": "Wonka pilot",
+        "Account": "Wonka Industries",
+        "Owner": "Dee Park",
+        "Stage": "Closed Lost",
+        "Amount": "$7,000",
+        "Close date": "2026-09-15",
+        "Probability": 0,
+        "Next step": "No budget"
+      }
+    }
+  ]
+}

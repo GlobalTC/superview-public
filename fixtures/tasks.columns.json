@@ -1,0 +1,71 @@
+{
+  "_note": "Coda REST v1 GET /docs/d12345/tables/grid-tasks/columns shape. Tasks table fixture.",
+  "items": [
+    {
+      "id": "c-taskName",
+      "type": "column",
+      "name": "Task",
+      "display": true,
+      "calculated": false,
+      "format": {
+        "type": "text",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-assignee",
+      "type": "column",
+      "name": "Assignee",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "select",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-status",
+      "type": "column",
+      "name": "Status",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "select",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-dueDate",
+      "type": "column",
+      "name": "Due date",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "date",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-priority",
+      "type": "column",
+      "name": "Priority",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "select",
+        "isArray": false
+      }
+    },
+    {
+      "id": "c-notes",
+      "type": "column",
+      "name": "Notes",
+      "display": false,
+      "calculated": false,
+      "format": {
+        "type": "text",
+        "isArray": false
+      }
+    }
+  ]
+}

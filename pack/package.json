@@ -1,0 +1,19 @@
+{
+  "name": "superview-pack",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validate": "coda validate src/pack.ts",
+    "build": "coda build src/pack.ts --outputDir dist"
+  },
+  "dependencies": {
+    "@codahq/packs-sdk": "^1.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^2.0.0"
+  }
+}

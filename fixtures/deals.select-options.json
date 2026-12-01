@@ -1,0 +1,16 @@
+{
+  "Owner": [
+    "Ana Ruiz",
+    "Ben Cole",
+    "Cal Diaz",
+    "Dee Park"
+  ],
+  "Stage": [
+    "Prospect",
+    "Qualified",
+    "Proposal",
+    "Negotiation",
+    "Closed Won",
+    "Closed Lost"
+  ]
+}
