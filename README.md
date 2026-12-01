@@ -34,7 +34,7 @@ Please follow the spec '<Spec name>' in the Spec steps table (<link>) to build t
 - `docs/doc-template.md` — Tables, columns, types, and formulas for building the orchestration doc by hand
 - `docs/how-to.md` — Target-design maker workflow and orchestration doc reference
 - `CHANGELOG.md` — Release history
-- `LICENSE-NOT-CHOSEN.md` — Current licensing status
+- `LICENSE` — MIT License
 
 ## Install, test, and build
 
@@ -98,4 +98,4 @@ If you try building SuperView or hit edge cases—especially non-pipeline tables
 
 ## License
 
-The owner has not chosen a license yet, so no reuse rights are granted until one is added. See [LICENSE-NOT-CHOSEN.md](LICENSE-NOT-CHOSEN.md).
+This repository is licensed under the MIT License. See [LICENSE](LICENSE).
