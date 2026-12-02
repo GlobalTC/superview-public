@@ -1,0 +1,9 @@
+{
+  "pass": false,
+  "errors": [
+    "Step 1 references unknown column \"Owner\".",
+    "Step 2 references unknown column \"Owner\".",
+    "Step 3 references unknown column \"Owner\"."
+  ],
+  "warnings": []
+}

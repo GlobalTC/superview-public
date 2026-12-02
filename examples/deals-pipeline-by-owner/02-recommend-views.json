@@ -1,0 +1,73 @@
+[
+  {
+    "id": "rec-open-by-owner",
+    "patternId": "OpenWorkByOwner",
+    "suggestedViewName": "Open Deals by Owner",
+    "rationale": "Detected 'Owner' (select) and 'Amount' (currency) with 4 open and 2 closed 'Stage' options. Ideal for 1:1 workload and rep pipeline reviews.",
+    "matchedColumns": [
+      "Deal",
+      "Owner",
+      "Stage",
+      "Amount",
+      "Close date"
+    ],
+    "sampleRequirements": "Open deals grouped by Owner with Amount totals, exclude closed items, sorted by Close date asc.",
+    "defaultSort": "Close date asc",
+    "exclusionSummary": "Exclude 'Stage' in ('Closed Won', 'Closed Lost')",
+    "confidence": 98
+  },
+  {
+    "id": "rec-kpi-header",
+    "patternId": "KpiHeaderGroupedList",
+    "suggestedViewName": "Deals Executive KPI Summary",
+    "rationale": "Detected numeric/currency metric 'Amount' and probability 'Probability' for weighted forecasting. Pairs top-level KPI summary cards with a grouped list by 'Owner'.",
+    "matchedColumns": [
+      "Deal",
+      "Amount",
+      "Probability",
+      "Owner",
+      "Stage",
+      "Close date"
+    ],
+    "sampleRequirements": "Executive KPI summary header showing open count, total Amount, and weighted Amount, with open rows grouped by Owner sorted by Amount desc.",
+    "defaultSort": "Amount desc",
+    "exclusionSummary": "Exclude 'Stage' in ('Closed Won', 'Closed Lost')",
+    "confidence": 96
+  },
+  {
+    "id": "rec-pipeline-by-stage",
+    "patternId": "PipelineByStage",
+    "suggestedViewName": "Deals Pipeline by Stage",
+    "rationale": "Detected 'Stage' (6 options) and 'Amount'. Gives a funnel breakdown across active stages (Negotiation, Proposal, Qualified, Prospect).",
+    "matchedColumns": [
+      "Deal",
+      "Stage",
+      "Owner",
+      "Amount",
+      "Close date",
+      "Probability"
+    ],
+    "sampleRequirements": "Open pipeline grouped by Stage with Amount subtotals per stage, exclude closed stages, sorted by Amount desc.",
+    "defaultSort": "Amount desc",
+    "exclusionSummary": "Exclude 'Stage' in ('Closed Won', 'Closed Lost')",
+    "confidence": 95
+  },
+  {
+    "id": "rec-overdue",
+    "patternId": "Overdue",
+    "suggestedViewName": "Overdue Deals",
+    "rationale": "Detected date column 'Close date' and status column 'Stage'. Surfaces slipped open items where 'Close date' is before today.",
+    "matchedColumns": [
+      "Deal",
+      "Close date",
+      "Owner",
+      "Stage",
+      "Amount",
+      "Next step"
+    ],
+    "sampleRequirements": "Overdue open deals where Close date is before today, grouped by Owner, sorted by Close date asc.",
+    "defaultSort": "Close date asc",
+    "exclusionSummary": "Exclude 'Stage' in ('Closed Won', 'Closed Lost'); exclude future-dated rows",
+    "confidence": 92
+  }
+]

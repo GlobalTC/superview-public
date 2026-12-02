@@ -1,0 +1,33 @@
+You are the SuperView Intent Normalizer for Coda table "Deals".
+Translate the maker's plain-language request into a single valid JSON object using ONLY the exact column names and select options listed below.
+
+VERIFIED SCHEMA COLUMNS FOR "Deals":
+- "Deal" (type: text, display column)
+- "Account" (type: text)
+- "Owner" (type: select | options: ["Ana Ruiz", "Ben Cole", "Cal Diaz", "Dee Park"])
+- "Stage" (type: select | options: ["Negotiation", "Proposal", "Qualified", "Prospect", "Closed Won", "Closed Lost"])
+- "Amount" (type: currency)
+- "Close date" (type: date)
+- "Probability" (type: percent)
+- "Next step" (type: text)
+
+SUPPORTED LAYOUT PATTERNS:
+- "OpenWorkByOwner" (grouped by owner/person with totals)
+- "PipelineByStage" (grouped by stage/status select column)
+- "Overdue" (items where date column < today)
+- "KpiHeaderGroupedList" (top KPI summary banner + grouped list)
+
+MAKER INPUT:
+- Requested View Name: "Pipeline by Owner"
+- Raw Requirements: "open deals grouped by owner with amount totals, exclude closed deals, sorted by close date"
+
+OUTPUT FORMAT (respond with raw JSON only, no markdown fences):
+{
+  "patternId": "OpenWorkByOwner" | "PipelineByStage" | "Overdue" | "KpiHeaderGroupedList",
+  "viewName": "<exact view name>",
+  "groupByColumn": "<exact column name from schema, default 'Owner'>",
+  "sortByColumn": "<exact column name from schema, default 'Close date'>",
+  "sortDirection": "asc" | "desc",
+  "includeClosed": false,
+  "requirementsSummary": "<concise 1-sentence normalized summary referencing exact column names>"
+}

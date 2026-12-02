@@ -1,0 +1,6 @@
+{
+  "tableUrl": "https://docs.superhuman.com/d/_dYourDocId1#_tugrid-DealsTable",
+  "requirements": "open deals grouped by owner with amount totals, exclude closed deals, sorted by close date",
+  "viewName": "Pipeline by Owner",
+  "today": "2026-11-16"
+}

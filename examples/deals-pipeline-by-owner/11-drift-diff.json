@@ -1,0 +1,18 @@
+{
+  "hashChanged": true,
+  "oldHash": "c8c393e890544279",
+  "newHash": "de9c53dd5b5ce7fd",
+  "summary": "Renamed columns: 'Owner' -> 'Account Executive'",
+  "addedColumns": [],
+  "removedColumns": [],
+  "renamedColumns": [
+    {
+      "columnId": "c-fixture03",
+      "from": "Owner",
+      "to": "Account Executive"
+    }
+  ],
+  "typeChanges": [],
+  "optionChanges": [],
+  "autoHealable": true
+}

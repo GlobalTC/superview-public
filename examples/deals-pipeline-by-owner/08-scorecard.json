@@ -1,0 +1,137 @@
+{
+  "tableName": "Deals",
+  "viewName": "Pipeline by Owner",
+  "schemaHash": "c8c393e890544279",
+  "sampleRowCount": 12,
+  "rowsScanned": 12,
+  "totalRowCount": 12,
+  "warnings": [],
+  "openRowCount": 8,
+  "totalOpenAmount": 357000,
+  "weightedOpenAmount": 206700,
+  "overdueRowCount": 2,
+  "overdueItems": [
+    "Hooli enterprise",
+    "Stark data migration"
+  ],
+  "closedExcludedItems": [
+    "Wayne analytics",
+    "Soylent seats",
+    "Cyberdyne support plan",
+    "Wonka pilot"
+  ],
+  "ownerBreakdownSummary": "Ana Ruiz: 3 ($195,000) | Ben Cole: 2 ($86,000) | Cal Diaz: 2 ($67,000) | Dee Park: 1 ($9,000)",
+  "checks": [
+    {
+      "checkNo": 1,
+      "type": "Name",
+      "text": "View tab name is 'Pipeline by Owner' (exact tab name, not 'AI view').",
+      "expectedCfl": "\"Pipeline by Owner\"",
+      "expectedValue": "Pipeline by Owner",
+      "evaluatedBy": "Docs formula",
+      "expectedValueText": "Pipeline by Owner"
+    },
+    {
+      "checkNo": 2,
+      "type": "Count",
+      "text": "Total open rows in 'Deals' excluding Closed Won, Closed Lost.",
+      "expectedCfl": "[Deals].Filter(CurrentValue.[Stage] != \"Closed Won\" AND CurrentValue.[Stage] != \"Closed Lost\").Count()",
+      "expectedValue": 8,
+      "evaluatedBy": "Docs formula",
+      "expectedValueText": "8"
+    },
+    {
+      "checkNo": 3,
+      "type": "Count",
+      "text": "Total open 'Amount' across open rows.",
+      "expectedCfl": "[Deals].Filter(CurrentValue.[Stage] != \"Closed Won\" AND CurrentValue.[Stage] != \"Closed Lost\").[Amount].Sum()",
+      "expectedValue": 357000,
+      "evaluatedBy": "Docs formula",
+      "expectedValueText": "357000"
+    },
+    {
+      "checkNo": 4,
+      "type": "Count",
+      "text": "Weighted open 'Amount' ('Amount' * 'Probability').",
+      "expectedCfl": "[Deals].Filter(CurrentValue.[Stage] != \"Closed Won\" AND CurrentValue.[Stage] != \"Closed Lost\").FormulaMap(CurrentValue.[Amount] * CurrentValue.[Probability]).Sum()",
+      "expectedValue": 206700,
+      "evaluatedBy": "Docs formula",
+      "expectedValueText": "206700"
+    },
+    {
+      "checkNo": 5,
+      "type": "Count",
+      "text": "Open count and 'Amount' grouped by 'Owner'.",
+      "expectedCfl": "[Deals].Filter(CurrentValue.[Stage] != \"Closed Won\" AND CurrentValue.[Stage] != \"Closed Lost\").[Owner].Unique()",
+      "expectedValue": {
+        "Ana Ruiz": {
+          "count": 3,
+          "amount": 195000
+        },
+        "Ben Cole": {
+          "count": 2,
+          "amount": 86000
+        },
+        "Cal Diaz": {
+          "count": 2,
+          "amount": 67000
+        },
+        "Dee Park": {
+          "count": 1,
+          "amount": 9000
+        }
+      },
+      "evaluatedBy": "Docs formula",
+      "expectedValueText": "Ana Ruiz: 3 ($195,000) | Ben Cole: 2 ($86,000) | Cal Diaz: 2 ($67,000) | Dee Park: 1 ($9,000)"
+    },
+    {
+      "checkNo": 6,
+      "type": "Filter",
+      "text": "Closed rows (Closed Won, Closed Lost) are excluded from the view.",
+      "expectedCfl": "[Deals].Filter(CurrentValue.[Stage] = \"Closed Won\" OR CurrentValue.[Stage] = \"Closed Lost\").[Deal]",
+      "expectedValue": [
+        "Wayne analytics",
+        "Soylent seats",
+        "Cyberdyne support plan",
+        "Wonka pilot"
+      ],
+      "evaluatedBy": "Docs formula",
+      "expectedValueText": "Wayne analytics, Soylent seats, Cyberdyne support plan, Wonka pilot"
+    },
+    {
+      "checkNo": 7,
+      "type": "Sort",
+      "text": "Rows within each 'Owner' group are sorted by 'Close date' ascending.",
+      "expectedCfl": "",
+      "expectedValue": {
+        "Ana Ruiz": [
+          "Hooli enterprise",
+          "Acme platform renewal",
+          "Tyrell API tier"
+        ],
+        "Ben Cole": [
+          "Stark data migration",
+          "Globex pilot"
+        ],
+        "Cal Diaz": [
+          "Oscorp renewal",
+          "Initech expansion"
+        ],
+        "Dee Park": [
+          "Umbrella security add-on"
+        ]
+      },
+      "evaluatedBy": "Pack",
+      "expectedValueText": "Ana Ruiz: Hooli enterprise, Acme platform renewal, Tyrell API tier | Ben Cole: Stark data migration, Globex pilot | Cal Diaz: Oscorp renewal, Initech expansion | Dee Park: Umbrella security add-on"
+    },
+    {
+      "checkNo": 8,
+      "type": "Layout",
+      "text": "Grouped by 'Owner': one group per distinct 'Owner' among the rows shown, with summary totals and all required columns displayed.",
+      "expectedCfl": "[Deals].Filter(CurrentValue.[Stage] != \"Closed Won\" AND CurrentValue.[Stage] != \"Closed Lost\").[Owner].Unique().Count()",
+      "expectedValue": 4,
+      "evaluatedBy": "Docs formula",
+      "expectedValueText": "4"
+    }
+  ]
+}

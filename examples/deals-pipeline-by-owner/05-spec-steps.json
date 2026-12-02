@@ -1,0 +1,54 @@
+[
+  {
+    "specName": "Deals — Pipeline by Owner",
+    "step": 1,
+    "viewName": "Pipeline by Owner",
+    "prompt": "Build a view of the 'Deals' table. Name this view 'Pipeline by Owner'. Show open work grouped by 'Owner' with 'Amount' totals per 'Owner' and overall. Include only open 'Stage' values ('Negotiation', 'Proposal', 'Qualified', 'Prospect'). Exclude rows where 'Stage' is 'Closed Won', 'Closed Lost'.",
+    "targetTable": "Deals",
+    "columnsUsed": [
+      "Deal",
+      "Owner",
+      "Stage",
+      "Amount"
+    ],
+    "acceptanceChecks": "View tab is named 'Pipeline by Owner'; targets 'Deals'; excludes closed stages (Closed Won, Closed Lost).",
+    "schemaHash": "c8c393e890544279",
+    "patternId": "OpenWorkByOwner"
+  },
+  {
+    "specName": "Deals — Pipeline by Owner",
+    "step": 2,
+    "viewName": "Pipeline by Owner",
+    "prompt": "Group rows by 'Owner' and sort rows within each 'Owner' group by 'Close date' ascending. For each 'Owner' group, show row count and sum of 'Amount', and display columns: 'Deal', 'Account', 'Owner', 'Stage', 'Amount', 'Close date', 'Probability', 'Next step'.",
+    "targetTable": "Deals",
+    "columnsUsed": [
+      "Deal",
+      "Account",
+      "Owner",
+      "Stage",
+      "Amount",
+      "Close date",
+      "Probability",
+      "Next step"
+    ],
+    "acceptanceChecks": "Grouped by 'Owner' with count and 'Amount' sum per owner; rows sorted by 'Close date' asc.",
+    "schemaHash": "c8c393e890544279",
+    "patternId": "OpenWorkByOwner"
+  },
+  {
+    "specName": "Deals — Pipeline by Owner",
+    "step": 3,
+    "viewName": "Pipeline by Owner",
+    "prompt": "Final verification for 'Deals': Rename the view tab to 'Pipeline by Owner' (do not leave the tab named 'AI view'). Name this view 'Pipeline by Owner'. Confirm the sort order (grouped by 'Owner', sorted by 'Close date' ascending within each group) and ensure excluded rows are left out (Exclude rows where 'Stage' is 'Closed Won', 'Closed Lost'.).",
+    "targetTable": "Deals",
+    "columnsUsed": [
+      "Deal",
+      "Owner",
+      "Close date",
+      "Stage"
+    ],
+    "acceptanceChecks": "View tab is named 'Pipeline by Owner' (not 'AI view'), sorted by 'Close date' asc within each 'Owner' group, and excludes Closed Won, Closed Lost.",
+    "schemaHash": "c8c393e890544279",
+    "patternId": "OpenWorkByOwner"
+  }
+]

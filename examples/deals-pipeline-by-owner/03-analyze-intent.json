@@ -1,0 +1,19 @@
+{
+  "readinessScore": 100,
+  "status": "Ready",
+  "selectedPattern": "OpenWorkByOwner",
+  "boundColumns": [
+    "Primary display -> 'Deal'",
+    "Group by -> 'Owner'",
+    "Metric / total -> 'Amount' (currency)",
+    "Date horizon -> 'Close date'",
+    "Intra-group sort -> 'Close date' asc"
+  ],
+  "inferredExclusions": [
+    "Exclude 'Stage' in ('Closed Won', 'Closed Lost'); include open ('Negotiation', 'Proposal', 'Qualified', 'Prospect')"
+  ],
+  "resolvedSort": "Close date asc",
+  "ambiguities": [],
+  "feasibilityWarnings": [],
+  "helperColumnSuggestions": []
+}

@@ -1,0 +1,13 @@
+Deal,Account,Owner,Stage,Amount,Close date,Probability,Next step
+Acme platform renewal,Acme Corp,Ana Ruiz,Negotiation,"$48,000",2026-11-28,80%,Send redlined MSA
+Globex pilot,Globex,Ben Cole,Proposal,"$22,000",2026-12-10,50%,Pricing call with CFO
+Initech expansion,Initech,Cal Diaz,Qualified,"$15,000",2027-01-15,30%,Discovery workshop
+Umbrella security add-on,Umbrella,Dee Park,Prospect,"$9,000",2027-02-01,10%,Intro email
+Hooli enterprise,Hooli,Ana Ruiz,Proposal,"$120,000",2026-11-05,50%,Chase signature (past close date)
+Stark data migration,Stark Industries,Ben Cole,Negotiation,"$64,000",2026-11-10,70%,Legal review stalled
+Wayne analytics,Wayne Enterprises,Cal Diaz,Closed Won,"$38,000",2026-10-30,100%,Kickoff scheduled
+Soylent seats,Soylent,Dee Park,Closed Lost,"$12,000",2026-11-02,0%,Lost to competitor
+Tyrell API tier,Tyrell,Ana Ruiz,Qualified,"$27,000",2026-12-20,30%,
+Cyberdyne support plan,Cyberdyne,Ben Cole,Closed Won,"$18,000",2026-11-12,100%,Handoff to CS
+Oscorp renewal,Oscorp,Cal Diaz,Negotiation,"$52,000",2026-12-05,75%,Final terms
+Wonka pilot,Wonka Industries,Dee Park,Closed Lost,"$7,000",2026-09-15,0%,No budget

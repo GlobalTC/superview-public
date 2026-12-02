@@ -1,0 +1,1 @@
+Please follow the spec 'Deals — Pipeline by Owner' in the Spec steps table (https://docs.superhuman.com/d/_dYourDocId1#_tugrid-SpecSteps) to build the view.
