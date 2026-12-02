@@ -5,6 +5,30 @@ All notable changes to the SuperView project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Documentation and examples
+
+No Pack behavior changed.
+
+#### Added
+- A guided doc set under `docs/`: getting started, build the Pack, build the orchestration doc, run the workflow, formula reference, spec rules, architecture, troubleshooting, and limits and FAQ. A page index is in `docs/README.md`.
+- `docs/why-superview.md`, adapted from the published community post, with its two figures.
+- `examples/deals-pipeline-by-owner/`: the Pack's real output at each stage of the loop, including a drift and heal case. `pack/test/examples.test.ts` regenerates and checks these files, which adds 2 tests.
+- `templates/`: CSV column headers for each doc table, and the 12-row sample Deals table.
+- `CONTRIBUTING.md`.
+
+#### Changed
+- `README.md` is shorter and links to the new guides.
+- `docs/doc-template.md` is rewritten as a table reference.
+- `docs/orchestrator-architecture.md` is retitled "Orchestration doc v2 design (untested)".
+
+#### Removed
+- `docs/how-to.md`. Its workflow moved to `docs/workflow.md`, and its table descriptions moved to `docs/doc-template.md`.
+
+#### Tests
+- Offline unit tests: 9 files, 90 tests.
+
 ## [0.3.0] - 2026-12-01
 
 ### Closed known gaps in the 0.2.0 Pack source
