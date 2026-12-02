@@ -1,16 +1,18 @@
-# SuperView Orchestrator Doc v2 — Cognitive Workbench Architecture
+# Orchestration doc v2 design (untested)
 
-> Complete structural, formula, and workflow blueprint for the **SuperView Orchestrator Doc v2** in Superhuman Docs (Coda), designed to surface and amplify the intelligence of the companion **SuperView Pack**.
+A design for a fuller orchestration doc in Superhuman Docs, built to use more of the companion Pack's formulas: view recommendations, request analysis, schema diffs, spec healing, and a live scorecard.
 
-> **Status: target design, untested.** This blueprint has not been built end to end. Only the `Spec steps`, `Acceptance checks`, and `Run log` tables and the `Deals` test table exist in a working doc, and the other pages are reconstructed from design notes. As of Pack 0.3.0, `AddSpecRows` writes `Lint result` itself after running `LintSpec`, so treat the `Lint result` formula below as an optional live re-check. `PromoteSpec` requires `PASS` on every step row, writes the `Spec versions` snapshot, and sets the existing rows to `Ready`. No Pack, API, or integration can trigger the AI View builder.
+> **Status: design, untested.** Nobody has built this blueprint end to end. Only the `Spec steps`, `Acceptance checks`, and `Run log` tables and the `Deals` test table exist in a working doc. The other pages are reconstructed from design notes. Since Pack 0.3.0, `AddSpecRows` writes `Lint result` itself after running `LintSpec`, so treat the `Lint result` formula below as an optional live re-check. `PromoteSpec` requires `PASS` on every step row, writes the `Spec versions` snapshot, and sets the existing rows to `Ready`. No Pack, API, or integration can trigger the AI View builder.
+>
+> To build a working version first, use [Build the orchestration doc](build-the-doc.md).
 
 ---
 
-## 1. Design Philosophy: From Passive Ledger to Cognitive Workbench
+## 1. Design: from passive ledger to active workbench
 
 In v1, the Orchestrator Doc acted as a passive database where makers manually typed requirements, clicked a draft button, and checked static rows.
 
-In **v2 (Cognitive Workbench)**, the Orchestrator Doc actively collaborates with the maker at every stage of the view lifecycle by exposing six Pack intelligence surfaces directly inside Coda tables and canvas controls:
+In v2, the doc helps the maker at every stage of the view lifecycle by showing the output of six Pack features inside tables and canvas controls:
 
 ```mermaid
 flowchart LR
